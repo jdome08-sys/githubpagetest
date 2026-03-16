@@ -1,0 +1,286 @@
+/* styles.css */
+/* Estilos generales para un diseño moderno y futurista */
+:root {
+  --electric-blue: #00eaff;
+  --neon-green: #39ff14;
+  --dark-bg: #181a1b;
+  --card-bg: #22272a;
+  --white: #fff;
+  --shadow: 0 4px 20px rgba(0, 234, 255, 0.15);
+  --transition: 0.3s cubic-bezier(.25,.8,.25,1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  background: var(--dark-bg);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* HEADER / PORTADA */
+.header {
+  background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+  position: relative;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('https://www.transparenttextures.com/patterns/cubes.png'), linear-gradient(135deg, #00eaff33 0%, #181a1b 100%);
+  opacity: 0.3;
+  z-index: 1;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.header h1 {
+  font-size: 3rem;
+  color: var(--electric-blue);
+  text-shadow: 0 2px 20px var(--electric-blue);
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+/* Menú de navegación */
+.navbar {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar a {
+  color: var(--electric-blue);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  transition: background var(--transition), color var(--transition);
+}
+
+.navbar a:hover {
+  background: var(--electric-blue);
+  color: var(--dark-bg);
+}
+
+/* SECCIÓN INTRODUCCIÓN */
+.section {
+  padding: 60px 20px 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.intro-content {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.intro-content img {
+  width: 320px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+
+.intro-content img:hover {
+  transform: scale(1.05);
+}
+
+/* TECNOLOGÍAS FUTURAS */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 10px #00eaff33;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 32px #00eaff55;
+}
+
+/* VIDEOS */
+.video-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.video-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  width: 340px;
+  transition: box-shadow var(--transition);
+}
+
+.video-card iframe {
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+}
+
+.video-card:hover {
+  box-shadow: 0 8px 32px #39ff1455;
+}
+
+/* GALERÍA DE IMÁGENES */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px #39ff1455;
+}
+
+/* DATOS INTERESANTES */
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.fact-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 1.2rem;
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.fact-card:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 8px 32px #00eaff55;
+}
+
+.fact-card h3 {
+  color: var(--neon-green);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* FOOTER */
+.footer {
+  background: #22272a;
+  color: var(--electric-blue);
+  text-align: center;
+  padding: 30px 10px 20px 10px;
+  font-size: 1rem;
+  margin-top: 40px;
+  border-top: 2px solid var(--electric-blue);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .intro-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .header h1 {
+    font-size: 2.2rem;
+  }
+  .header-content {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 40px 8px 20px 8px;
+  }
+  .header {
+    min-height: 220px;
+  }
+  .header-content {
+    margin-top: 20px;
+  }
+  .navbar ul {
+    gap: 0.7rem;
+  }
+  .video-card {
+    width: 100%;
+    padding: 0.5rem;
+  }
+  .gallery-grid img, .facts-grid {
+    height: 90px;
+  }
+}
+
+/* Animaciones de aparición */
+.appear {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+}
+
+.appear.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
