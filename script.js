@@ -44,3 +44,59 @@ document.querySelectorAll('.card, .video-card, .fact-card').forEach(card => {
     card.style.boxShadow = '';
   });
 });
+
+// MODAL FUNCTIONALITY
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modal-body');
+const closeBtn = document.querySelector('.close');
+
+// Close modal
+closeBtn.addEventListener('click', () => {
+  modal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    modal.style.display = 'none';
+  }
+});
+
+// Click on cards (images with description)
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    const img = card.querySelector('img');
+    const title = card.querySelector('h3').textContent;
+    const desc = card.querySelector('p').textContent;
+    modalBody.innerHTML = `<h2>${title}</h2><img src="${img.src}" alt="${img.alt}"><p>${desc}</p>`;
+    modal.style.display = 'block';
+  });
+});
+
+// Click on intro image
+document.querySelector('.intro-content img').addEventListener('click', () => {
+  const img = document.querySelector('.intro-content img');
+  const desc = document.querySelector('.intro-content p').textContent;
+  modalBody.innerHTML = `<img src="${img.src}" alt="${img.alt}"><p>${desc}</p>`;
+  modal.style.display = 'block';
+});
+
+// Click on gallery images
+document.querySelectorAll('.gallery-grid img').forEach(img => {
+  img.addEventListener('click', () => {
+    const alt = img.alt;
+    const desc = `Imagen de ${alt}. Esta imagen ilustra aspectos importantes de la electricidad en el futuro.`;
+    modalBody.innerHTML = `<img src="${img.src}" alt="${alt}"><p>${desc}</p>`;
+    modal.style.display = 'block';
+  });
+});
+
+// Click on video cards
+document.querySelectorAll('.video-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const iframe = card.querySelector('iframe');
+    const title = iframe.title;
+    const desc = `Video sobre ${title}. Este video proporciona información detallada sobre tecnologías energéticas futuras.`;
+    modalBody.innerHTML = `<iframe src="${iframe.src}" title="${title}" frameborder="0" allowfullscreen></iframe><p>${desc}</p>`;
+    modal.style.display = 'block';
+  });
+});

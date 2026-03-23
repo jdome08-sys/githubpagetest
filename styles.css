@@ -110,6 +110,7 @@ body {
   border-radius: 20px;
   box-shadow: var(--shadow);
   transition: transform var(--transition);
+  cursor: pointer;
 }
 
 .intro-content img:hover {
@@ -191,6 +192,7 @@ body {
   border-radius: 14px;
   box-shadow: var(--shadow);
   transition: transform var(--transition);
+  cursor: pointer;
 }
 
 .gallery-grid img:hover {
@@ -283,4 +285,62 @@ body {
 .appear.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  margin: 5% auto;
+  padding: 20px;
+  border: 1px solid var(--electric-blue);
+  border-radius: 20px;
+  width: 80%;
+  max-width: 800px;
+  box-shadow: 0 8px 32px var(--electric-blue);
+  position: relative;
+}
+
+.close {
+  color: var(--electric-blue);
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: var(--neon-green);
+  text-decoration: none;
+}
+
+#modal-body {
+  text-align: center;
+  color: var(--white);
+}
+
+#modal-body img {
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+#modal-body iframe {
+  width: 100%;
+  height: 400px;
+  border-radius: 12px;
+  margin-bottom: 20px;
 }
